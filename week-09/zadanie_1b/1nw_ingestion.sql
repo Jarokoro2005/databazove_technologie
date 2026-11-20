@@ -81,33 +81,33 @@ CREATE TABLE bronze.orderdetails (
 );
 
 COPY bronze.categories
-FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/WEEK_09/zadanie_1b/data/categories.csv'
+FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/week-09/zadanie_1b/data/categories.csv'
 WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
 
 COPY bronze.customers
-FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/WEEK_09/zadanie_1b/data/customers.csv'
+FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/week-09/zadanie_1b/data/customers.csv'
 WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
 
 COPY bronze.employees
-FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/WEEK_09/zadanie_1b/data/employees.csv'
+FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/week-09/zadanie_1b/data/employees.csv'
 WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
 
 COPY bronze.shippers
-FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/WEEK_09/zadanie_1b/data/shippers.csv'
+FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/week-09/zadanie_1b/data/shippers.csv'
 WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
 
 COPY bronze.suppliers
-FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/WEEK_09/zadanie_1b/data/suppliers.csv'
+FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/week-09/zadanie_1b/data/suppliers.csv'
 WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
 
 COPY bronze.products
-FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/WEEK_09/zadanie_1b/data/products.csv'
+FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/week-09/zadanie_1b/data/products.csv'
 WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
 
 COPY bronze.orders
-FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/WEEK_09/zadanie_1b/data/orders.csv'
+FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/week-09/zadanie_1b/data/orders.csv'
 WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
 
 COPY bronze.orderdetails
-FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/WEEK_09/zadanie_1b/data/orderdetails.csv'
+FROM 'C:/Users/jarko/OneDrive/Documents/Vysoka_skola/2rocnik/databazove_techno_predmet/databazove_technologie/week-09/zadanie_1b/data/orderdetails.csv'
 WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');

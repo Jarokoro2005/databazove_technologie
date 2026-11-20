@@ -4,7 +4,7 @@
 \set ON_ERROR_STOP ON
 \encoding UTF8
 
--- Spustaj cez psql z priecinka WEEK_09 (cesty data/*.csv su relativne).
+-- Spustaj cez psql z priecinka week-09/zadanie_1a (cesty data/*.csv su relativne).
 BEGIN;
 
 CREATE SCHEMA IF NOT EXISTS bronze;
