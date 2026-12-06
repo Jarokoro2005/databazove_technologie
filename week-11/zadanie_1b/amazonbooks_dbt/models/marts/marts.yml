@@ -1,0 +1,145 @@
+version: 2
+models:
+- name: dim_user
+  description: STAR dimenzia používateľa; aktuálny stav (SCD 1). Povolanie a vzdelanie sú denormalizované.
+  columns:
+  - name: user_id
+    data_tests:
+    - unique
+    - not_null
+  - name: age
+    data_tests:
+    - not_null
+  - name: gender
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - M
+          - F
+  - name: occupation
+    data_tests:
+    - not_null
+  - name: education
+    data_tests:
+    - not_null
+  - name: age_group
+    data_tests:
+    - not_null
+- name: dim_book
+  description: Dimenzia knihy podľa ISBN. Opravy metadát prepisujú pôvodný stav (SCD 1).
+  columns:
+  - name: isbn
+    data_tests:
+    - unique
+    - not_null
+  - name: title
+    data_tests:
+    - not_null
+  - name: author
+    data_tests:
+    - not_null
+  - name: publisher
+    data_tests:
+    - not_null
+- name: dim_date
+  description: Súvislý kalendár medzi prvým a posledným hodnotením. SCD 0.
+  columns:
+  - name: date_id
+    data_tests:
+    - unique
+    - not_null
+  - name: full_date
+    data_tests:
+    - unique
+    - not_null
+  - name: month
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 11
+          - 12
+          quote: false
+- name: dim_time
+  description: Časy vyskytujúce sa v hodnoteniach. SCD 0.
+  columns:
+  - name: time_id
+    data_tests:
+    - unique
+    - not_null
+  - name: full_time
+    data_tests:
+    - unique
+    - not_null
+- name: fact_rating
+  description: 'Zrno: jeden riadok pôvodného ratings.csv. rating_id vychádza z poradia pri plnom importe;
+    user_id a ISBN sa môžu opakovať. Priemer rating nemožno sčítať.'
+  columns:
+  - name: rating_id
+    data_tests:
+    - unique
+    - not_null
+  - name: user_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_user')
+          field: user_id
+  - name: isbn
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_book')
+          field: isbn
+  - name: date_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_id
+  - name: time_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_time')
+          field: time_id
+  - name: rating
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          quote: false
+  - name: rating_count
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - 1
+          quote: false
+  - name: rating_percentage
+    data_tests:
+    - not_null

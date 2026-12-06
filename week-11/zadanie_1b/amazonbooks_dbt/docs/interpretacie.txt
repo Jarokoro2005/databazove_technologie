@@ -1,0 +1,8 @@
+Aktivita podľa mesiacov
+Najviac hodnotení pribudlo v mesiaci 2022-08 (330), najmenej v mesiaci 2021-02 (236). Počet hodnotení opisuje aktivitu v dodanej vzorke, nie predaj kníh.
+
+TOP 10 kníh s aspoň dvoma hodnoteniami
+Zobrazených je desať kníh s najvyšším priemerným hodnotením z kníh s aspoň dvoma hodnoteniami; najvyšší zobrazený priemer je 5,00 z 5. Počet hlasov je malý (najviac tri na jednu knihu v celom datasete), preto poradie nie je spoľahlivým rebríčkom celkovej kvality.
+
+Hodnotenie podľa vzdelania
+Priemerné hodnotenie sa podľa vzdelania pohybuje od 2,96 do 3,06 z 5. Rozdiely sú malé; graf porovnáva skupiny podľa aktuálneho údaja v exporte a nedokazuje vplyv vzdelania na hodnotenie.

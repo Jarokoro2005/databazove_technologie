@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="sk"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmazonBooks – ELT v dbt</title>
+<style>
+body{font:16px/1.6 'Segoe UI',sans-serif;color:#17324b;background:#edf2f7;margin:0}
+main{max-width:1080px;margin:36px auto;padding:0 24px 60px}header,section{background:white;padding:28px 36px;margin-bottom:22px;border-radius:12px}
+h1{font-size:36px;margin:0 0 8px}h2{margin:0 0 16px;font-size:25px}h3{margin-bottom:6px}
+.sub{color:#607184}.metrics{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px}.metric strong{display:block;font-size:25px;color:#117c83}
+img{max-width:100%;height:auto}pre{background:#f4f7fb;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;border-left:4px solid #117c83}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #dce4ec;text-align:left;padding:7px}td:last-child{text-align:right}
+a{color:#117c83}code{font-size:.92em}.note{background:#fff7e8;padding:14px 18px;border-left:4px solid #dc8c36}
+@media print{body{background:white}main{margin:0}section,header{break-inside:avoid;padding:20px 0}}
+</style><main><header><p class="sub">Seminár 11 • Zadanie 1b</p>
+<h1>AmazonBooks: od CSV po analytické reporty</h1>
+<p>Kompletná ELT pipeline v PostgreSQL a dbt s dimenzionálnym modelom STAR.</p>
+<div class="metrics"><div class="metric"><strong>10 000</strong>hodnotení</div>
+<div class="metric"><strong>9 804</strong>hodnotených kníh</div>
+<div class="metric"><strong>3,0112</strong>priemer z 5</div>
+<div class="metric"><strong>91 PASS</strong>dátových testov</div></div></header>
+<section><h2>Vrstvy a návrh modelu</h2>
+<p><b>Extract:</b> päť pôvodných CSV je zachovaných bez zmeny v <code>ingestion/data/</code>.
+<b>Load:</b> <code>psql \copy</code> načíta zdrojové stĺpce do schémy <code>bronze</code> ako text.
+<b>Transform:</b> dbt vytvorí päť staging pohľadov v <code>dbt_silver</code>, štyri dimenzie a fakt v <code>dbt_gold</code>
+a tri analytické pohľady v <code>dbt_reporting</code>. Zdroje sú deklarované cez <code>source()</code>, väzby modelov cez <code>ref()</code>.</p>
+<p>Zrnom faktu je <b>jeden pôvodný riadok ratings.csv</b>. Povolanie a vzdelanie sú súčasťou dimenzie používateľa,
+autor a vydavateľ sú súčasťou dimenzie knihy. Tak vzniká STAR schéma bez ďalších nadväzujúcich dimenzií.</p>
+<img src="erd_star_amazonbooks.png" alt="STAR schéma AmazonBooks">
+<p><a href="dashboard_amazonbooks.png">Otvoriť spoločný dashboard</a> · <a href="reporting_queries.sql">SQL dotazy pre pgAdmin</a></p></section>
+<section><h2>Čistenie a pravidlá</h2><ul>
+<li>Skutočné CSV nemá <code>ratingId</code>. Bronze import pridelí <code>rating_id</code> cez identity podľa poradia.
+Pri rovnakom plnom importe zostáva poradie rovnaké; tento kľúč nie je určený pre append import ani pre preusporiadané exporty.</li>
+<li>ISBN zostáva textom: nepretypováva sa na číslo ani sa svojvoľne nedopĺňajú stratené úvodné nuly. Zjednotí sa veľkosť písmen.
+Po normalizácii sa odstráni 315 opakovaní ISBN; deterministicky ostáva prvý riadok exportu.</li>
+<li>books.csv obsahuje štyri neplatné UTF-8 bajty. <code>prepare_books.py</code> opraví len tieto bajty cez Windows-1252 a pripraví UTF-8 kópiu;
+platné UTF-8 zachová. Existujúce poškodené diakritické znaky v obsahu sa neodhadujú.</li>
+<li>Biele znaky v názve, autorovi a vydavateľovi sa zjednotia vrátane pevných medzier a zalomení riadkov.
+Štyri názvy <code>#NÁZOV?</code> a chýbajúce textové metadáta sa nahradia hodnotou <code>unknown</code>.</li>
+<li>Nulový alebo budúci rok vydania sa zmení na NULL; v očistenej dimenzii je 4 623 takýchto rokov.
+Hodnotenia 1–5 sa nefiltrujú; neplatné hodnoty majú odhaliť testy.</li>
+<li>Pohlavie sa zjednotí na M/F. Čas je <code>TIMESTAMP WITHOUT TIME ZONE</code>, pretože export časové pásmo neuvádza.
+Vek je stav v exporte, nie vek k dátumu historického hodnotenia.</li>
+<li><code>rating_count = 1</code> je sčítateľná miera. Priemerné hodnotenie sa počíta z jednotlivých faktov pomocou AVG,
+nie priemerom už agregovaných priemerov.</li></ul></section>
+<section><h2>1. Aktivita podľa mesiacov</h2><img src="01_hodnotenia_po_mesiacoch.png" alt="Aktivita podľa mesiacov"><p>Najviac hodnotení pribudlo v mesiaci 2022-08 (330), najmenej v mesiaci 2021-02 (236). Počet hodnotení opisuje aktivitu v dodanej vzorke, nie predaj kníh.</p><pre>SELECT rating_month, rating_count, ROUND(avg_rating, 2) AS avg_rating
+FROM dbt_reporting.rpt_ratings_by_month
+ORDER BY rating_month</pre></section><section><h2>2. TOP 10 kníh s aspoň dvoma hodnoteniami</h2><img src="02_top_knihy.png" alt="TOP 10 kníh s aspoň dvoma hodnoteniami"><p>Zobrazených je desať kníh s najvyšším priemerným hodnotením z kníh s aspoň dvoma hodnoteniami; najvyšší zobrazený priemer je 5,00 z 5. Počet hlasov je malý (najviac tri na jednu knihu v celom datasete), preto poradie nie je spoľahlivým rebríčkom celkovej kvality.</p><pre>SELECT isbn, title, author, rating_count, ROUND(avg_rating, 2) AS avg_rating
+FROM dbt_reporting.rpt_book_ratings
+WHERE rating_count &gt;= 2
+ORDER BY avg_rating DESC, rating_count DESC, isbn
+LIMIT 10</pre></section><section><h2>3. Hodnotenie podľa vzdelania</h2><img src="03_hodnotenie_podla_vzdelania.png" alt="Hodnotenie podľa vzdelania"><p>Priemerné hodnotenie sa podľa vzdelania pohybuje od 2,96 do 3,06 z 5. Rozdiely sú malé; graf porovnáva skupiny podľa aktuálneho údaja v exporte a nedokazuje vplyv vzdelania na hodnotenie.</p><pre>SELECT education, rating_count, active_users, ROUND(avg_rating, 2) AS avg_rating
+FROM dbt_reporting.rpt_ratings_by_education
+ORDER BY education_id</pre></section>
+<section><h2>História a SCD</h2>
+<p><code>dim_user</code> a <code>dim_book</code> používajú aktuálny stav podobný <b>SCD 1</b>: pri dbt build sa tabuľky prebudujú.
+Kalendár a čas sú stabilné atribúty <b>SCD 0</b>. Pre zmeny mena, veku, pohlavia, povolania a vzdelania používateľa je pripravený
+<b>SCD 2</b> archív <code>dbt_history.snap_users</code> so stratégiou check.</p>
+<p class="note">Snapshot zachytáva zmeny až od prvého spustenia. Export neobsahuje historické profily k hodnoteniam z rokov 2020–2022,
+preto ich nie je možné spätne rekonštruovať. Fakt sa viaže na aktuálnu dimenziu používateľa; snapshot je samostatný archív,
+nie tvrdenie o historickom povolaní alebo vzdelaní v čase hodnotenia.</p>
+<pre>dbt snapshot --select snap_users
+dbt run --select dim_user
+
+SELECT user_id, occupation_id, education_id, dbt_valid_from, dbt_valid_to
+FROM dbt_history.snap_users
+WHERE user_id = 3
+ORDER BY dbt_valid_from;</pre>
+<p>Prvý snapshot obsahuje 278 858 verzií a rovnaký počet aktuálnych používateľov.
+Opakované zostavenie bez zmeny vstupov bolo overené kontrolou faktov a historických verzií.</p>
+<p>Konfigurácia vychádza z <a href="https://docs.getdbt.com/reference/snapshot-configs">dbt dokumentácie snapshots</a>;
+indexy z <a href="https://docs.getdbt.com/reference/resource-configs/postgres-configs">dbt PostgreSQL konfigurácie</a>.</p></section>
+<section><h2>Spustenie projektu</h2><p>V Anaconda Prompt s prostredím obsahujúcim dbt-postgres spustite nasledujúce príkazy z koreňa projektu.
+Pri rozbalení ZIP upravte iba cestu k projektu. Na tomto počítači je databáza už vytvorená a import aj build sú vykonané.</p>
+<pre>conda activate week10
+cd /d &quot;C:\Users\jarko\OneDrive\Documents\Vysoka_skola\2rocnik\databazove_techno_predmet\databazove_technologie\week-11\zadanie_1b\amazonbooks_dbt&quot;
+
+REM Iba pri prvom spusteni, databaza este nesmie existovat:
+psql -h localhost -U postgres -d postgres -f ingestion/0_create_database.sql
+
+REM Priprava kodovania a plny import obnovia iba bronze zdrojove tabulky:
+python ingestion/prepare_books.py
+psql -h localhost -U postgres -d amazonbooks_dbt -f ingestion/1_ingestion.sql
+
+dbt debug
+dbt build
+dbt docs generate
+dbt docs serve</pre>
+<p>Profil <code>amazonbooks_dbt</code> patrí do súkromného súboru <code>%USERPROFILE%\.dbt\profiles.yml</code>.
+Na tomto počítači je nakonfigurovaný. Na inom počítači možno použiť nasledujúcu šablónu a nastaviť premennú prostredia <code>DBT_PASSWORD</code>
+na vlastné heslo k PostgreSQL:</p><pre>amazonbooks_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: postgres
+      pass: &quot;{{ env_var(&#x27;DBT_PASSWORD&#x27;) }}&quot;
+      dbname: amazonbooks_dbt
+      schema: dbt
+      threads: 4</pre>
+<p>Skutočné heslo ani súkromný profiles.yml nie sú súčasťou odovzdávaného projektu. dbt docs serve spúšťa lokálny server dokumentácie;
+ukončí sa v konzole pomocou Ctrl+C. Zdrojové importy sú plné obnovy bronze tabuliek a nesmú sa spúšťať nad inou databázou.</p></section>
+<section><h2>Overenie</h2><p>dbt build: <b>13 modelov, 1 snapshot a 91 úspešných dátových testov</b>;
+bez FAIL, ERROR alebo SKIP. Okrem unique, not_null, accepted_values a relationships sú zahrnuté vlastné testy rozsahu hodnotenia,
+veku, roku, zachovania každého faktu, súčtov reportov a historických intervalov.</p>
+<p>Nezávislé porovnanie s CSV overilo všetkých 10 000 riadkov faktu vrátane používateľa, ISBN, dátumu, času, ratingu a odvodených mier.
+Každý reporting sa zhoduje so samostatnou agregáciou zo zdrojového CSV. Súčet ratingov je 30112,
+priemer 3,0112. Dátové obdobie: 2020-01-01 02:37:00 až 2022-12-30 20:44:00.</p>
+<table><thead><tr><th>Objekt PostgreSQL</th><th>Počet riadkov</th></tr></thead><tbody><tr><td>bronze.books</td><td>271 379</td></tr><tr><td>bronze.education_levels</td><td>5</td></tr><tr><td>bronze.occupations</td><td>25</td></tr><tr><td>bronze.ratings</td><td>10 000</td></tr><tr><td>bronze.users</td><td>278 858</td></tr><tr><td>dbt_gold.dim_book</td><td>271 064</td></tr><tr><td>dbt_gold.dim_date</td><td>1 095</td></tr><tr><td>dbt_gold.dim_time</td><td>1 439</td></tr><tr><td>dbt_gold.dim_user</td><td>278 858</td></tr><tr><td>dbt_gold.fact_rating</td><td>10 000</td></tr><tr><td>dbt_history.snap_users</td><td>278 858</td></tr><tr><td>dbt_reporting.rpt_book_ratings</td><td>9 804</td></tr><tr><td>dbt_reporting.rpt_ratings_by_education</td><td>5</td></tr><tr><td>dbt_reporting.rpt_ratings_by_month</td><td>36</td></tr><tr><td>dbt_silver.stg_books</td><td>271 064</td></tr><tr><td>dbt_silver.stg_education_levels</td><td>5</td></tr><tr><td>dbt_silver.stg_occupations</td><td>25</td></tr><tr><td>dbt_silver.stg_ratings</td><td>10 000</td></tr><tr><td>dbt_silver.stg_users</td><td>278 858</td></tr></tbody></table>
+<p>Overené na PostgreSQL 18.6, dbt-core 1.13.0-b1 a dbt-postgres 1.11.0.</p></section>
+<section><h2>Zdroj a odovzdanie</h2><p>Dataset: <a href="https://drive.google.com/file/d/17GhGft0I5RvEY3-me55sc-CKK4K-6UQ2/view">AmazonBooks z kurzu</a>,
+päť používateľom dodaných CSV. Odovzdáva sa ZIP celého projektu s pôvodnými zdrojmi, ERD a dashboardom.
+Tri samostatné PNG grafy aj ich SQL a interpretácie sú v priečinku <code>docs/</code>.</p></section>
+</main></html>

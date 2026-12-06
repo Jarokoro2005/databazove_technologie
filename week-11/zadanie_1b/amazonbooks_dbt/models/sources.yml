@@ -1,0 +1,17 @@
+version: 2
+sources:
+- name: bronze
+  schema: '{{ var(''bronze_schema'') }}'
+  description: Zdrojové CSV AmazonBooks načítané klientskym príkazom psql \copy.
+  tables:
+  - name: users
+    description: Používatelia; zdrojový vek nemá dátum merania a nepredstavuje vek pri historickom hodnotení.
+  - name: books
+    description: Pôvodné knihy s poradím riadku; pred importom sa opraví kódovanie štyroch neplatných
+      bajtov.
+  - name: ratings
+    description: Hodnotenia 1–5. CSV nemá ratingId; import pridelí identifikátor podľa poradia riadkov.
+  - name: occupations
+    description: Číselník povolaní.
+  - name: education_levels
+    description: Číselník dosiahnutého vzdelania.

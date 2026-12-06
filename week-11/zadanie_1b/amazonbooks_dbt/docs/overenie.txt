@@ -1,0 +1,10 @@
+AmazonBooks - overenie pipeline
+
+dbt build: 13 modelov, 1 snapshot, 91 uspesnych datovych testov.
+PASS=105 WARN=0 ERROR=0 SKIP=0
+Vsetkych 10 000 faktov bolo porovnanych s povodnym ratings.csv, vratane vsetkych hodnot.
+Sucty aj priemery vsetkych troch reportov su zhodne s nezavislou agregaciou z CSV.
+Opakovany build: rovnake fakty, pocty riadkov aj fingerprint historickych verzii.
+Snapshot: 278858 verzii, 278858 aktualnych.
+Povodne CSV su v ingestion/data nezmenene.
+Heslo ani sukromny profil nie su v odovzdavanom archive.
