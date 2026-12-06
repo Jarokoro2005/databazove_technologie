@@ -1,0 +1,100 @@
+version: 2
+sources:
+- name: bronze
+  schema: bronze
+  tables:
+  - name: ratings
+    description: Pôvodné jednotlivé hodnotenia filmov.
+    columns:
+    - name: id
+      description: 'Pôvodná textová hodnota z CSV: id.'
+    - name: user_id
+      description: 'Pôvodná textová hodnota z CSV: user_id.'
+    - name: movie_id
+      description: 'Pôvodná textová hodnota z CSV: movie_id.'
+    - name: rating
+      description: 'Pôvodná textová hodnota z CSV: rating.'
+    - name: rated_at
+      description: 'Pôvodná textová hodnota z CSV: rated_at.'
+    - name: _source_file
+      description: Názov zdrojového CSV súboru.
+    - name: _loaded_at
+      description: Čas načítania riadka do bronze vrstvy.
+  - name: users
+    description: Pôvodní používatelia s kódmi vekových skupín a povolaní.
+    columns:
+    - name: id
+      description: 'Pôvodná textová hodnota z CSV: id.'
+    - name: age
+      description: 'Pôvodná textová hodnota z CSV: age.'
+    - name: gender
+      description: 'Pôvodná textová hodnota z CSV: gender.'
+    - name: occupation_id
+      description: 'Pôvodná textová hodnota z CSV: occupation_id.'
+    - name: zip_code
+      description: 'Pôvodná textová hodnota z CSV: zip_code.'
+    - name: _source_file
+      description: Názov zdrojového CSV súboru.
+    - name: _loaded_at
+      description: Čas načítania riadka do bronze vrstvy.
+  - name: movies
+    description: Pôvodné názvy a roky vydania filmov.
+    columns:
+    - name: id
+      description: 'Pôvodná textová hodnota z CSV: id.'
+    - name: title
+      description: 'Pôvodná textová hodnota z CSV: title.'
+    - name: release_year
+      description: 'Pôvodná textová hodnota z CSV: release_year.'
+    - name: _source_file
+      description: Názov zdrojového CSV súboru.
+    - name: _loaded_at
+      description: Čas načítania riadka do bronze vrstvy.
+  - name: occupations
+    description: Zdrojový číselník povolaní.
+    columns:
+    - name: id
+      description: 'Pôvodná textová hodnota z CSV: id.'
+    - name: name
+      description: 'Pôvodná textová hodnota z CSV: name.'
+    - name: _source_file
+      description: Názov zdrojového CSV súboru.
+    - name: _loaded_at
+      description: Čas načítania riadka do bronze vrstvy.
+  - name: age_group
+    description: Zdrojový číselník vekových skupín.
+    columns:
+    - name: id
+      description: 'Pôvodná textová hodnota z CSV: id.'
+    - name: name
+      description: 'Pôvodná textová hodnota z CSV: name.'
+    - name: _source_file
+      description: Názov zdrojového CSV súboru.
+    - name: _loaded_at
+      description: Čas načítania riadka do bronze vrstvy.
+  - name: genres
+    description: Zdrojový číselník žánrov.
+    columns:
+    - name: id
+      description: 'Pôvodná textová hodnota z CSV: id.'
+    - name: name
+      description: 'Pôvodná textová hodnota z CSV: name.'
+    - name: _source_file
+      description: Názov zdrojového CSV súboru.
+    - name: _loaded_at
+      description: Čas načítania riadka do bronze vrstvy.
+  - name: genres_movies
+    description: Zdrojové väzby filmov a žánrov.
+    columns:
+    - name: id
+      description: 'Pôvodná textová hodnota z CSV: id.'
+    - name: movie_id
+      description: 'Pôvodná textová hodnota z CSV: movie_id.'
+    - name: genre_id
+      description: 'Pôvodná textová hodnota z CSV: genre_id.'
+    - name: _source_file
+      description: Názov zdrojového CSV súboru.
+    - name: _loaded_at
+      description: Čas načítania riadka do bronze vrstvy.
+  description: Zdrojové CSV nahraté cez psql COPY do schémy bronze. Obchodné stĺpce
+    sú textové; čistenie a pretypovanie zabezpečuje staging.

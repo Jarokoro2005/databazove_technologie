@@ -1,0 +1,250 @@
+{
+  "monthly": [
+    {
+      "rating_month": "2000-04-01",
+      "rating_count": 11394
+    },
+    {
+      "rating_month": "2000-05-01",
+      "rating_count": 66555
+    },
+    {
+      "rating_month": "2000-06-01",
+      "rating_count": 54740
+    },
+    {
+      "rating_month": "2000-07-01",
+      "rating_count": 90306
+    },
+    {
+      "rating_month": "2000-08-01",
+      "rating_count": 182697
+    },
+    {
+      "rating_month": "2000-09-01",
+      "rating_count": 52113
+    },
+    {
+      "rating_month": "2000-10-01",
+      "rating_count": 42617
+    },
+    {
+      "rating_month": "2000-11-01",
+      "rating_count": 290267
+    },
+    {
+      "rating_month": "2000-12-01",
+      "rating_count": 113782
+    },
+    {
+      "rating_month": "2001-01-01",
+      "rating_count": 18280
+    },
+    {
+      "rating_month": "2001-02-01",
+      "rating_count": 8146
+    },
+    {
+      "rating_month": "2001-03-01",
+      "rating_count": 6000
+    },
+    {
+      "rating_month": "2001-04-01",
+      "rating_count": 5254
+    },
+    {
+      "rating_month": "2001-05-01",
+      "rating_count": 4936
+    },
+    {
+      "rating_month": "2001-06-01",
+      "rating_count": 4960
+    },
+    {
+      "rating_month": "2001-07-01",
+      "rating_count": 4787
+    },
+    {
+      "rating_month": "2001-08-01",
+      "rating_count": 4456
+    },
+    {
+      "rating_month": "2001-09-01",
+      "rating_count": 3074
+    },
+    {
+      "rating_month": "2001-10-01",
+      "rating_count": 2189
+    },
+    {
+      "rating_month": "2001-11-01",
+      "rating_count": 2698
+    },
+    {
+      "rating_month": "2001-12-01",
+      "rating_count": 3562
+    },
+    {
+      "rating_month": "2002-01-01",
+      "rating_count": 3216
+    },
+    {
+      "rating_month": "2002-02-01",
+      "rating_count": 2496
+    },
+    {
+      "rating_month": "2002-03-01",
+      "rating_count": 2453
+    },
+    {
+      "rating_month": "2002-04-01",
+      "rating_count": 2843
+    },
+    {
+      "rating_month": "2002-05-01",
+      "rating_count": 1899
+    },
+    {
+      "rating_month": "2002-06-01",
+      "rating_count": 1645
+    },
+    {
+      "rating_month": "2002-07-01",
+      "rating_count": 1899
+    },
+    {
+      "rating_month": "2002-08-01",
+      "rating_count": 2117
+    },
+    {
+      "rating_month": "2002-09-01",
+      "rating_count": 1288
+    },
+    {
+      "rating_month": "2002-10-01",
+      "rating_count": 1020
+    },
+    {
+      "rating_month": "2002-11-01",
+      "rating_count": 1907
+    },
+    {
+      "rating_month": "2002-12-01",
+      "rating_count": 1261
+    },
+    {
+      "rating_month": "2003-01-01",
+      "rating_count": 1856
+    },
+    {
+      "rating_month": "2003-02-01",
+      "rating_count": 1496
+    }
+  ],
+  "movies": [
+    {
+      "movie_id": 2019,
+      "title": "Seven Samurai (The Magnificent Seven) (Shichinin no samurai) (1954)",
+      "rating_count": 628,
+      "avg_rating": 4.56
+    },
+    {
+      "movie_id": 318,
+      "title": "Shawshank Redemption, The (1994)",
+      "rating_count": 2227,
+      "avg_rating": 4.55
+    },
+    {
+      "movie_id": 858,
+      "title": "Godfather, The (1972)",
+      "rating_count": 2223,
+      "avg_rating": 4.52
+    },
+    {
+      "movie_id": 50,
+      "title": "Usual Suspects, The (1995)",
+      "rating_count": 1783,
+      "avg_rating": 4.52
+    },
+    {
+      "movie_id": 745,
+      "title": "Close Shave, A (1995)",
+      "rating_count": 657,
+      "avg_rating": 4.52
+    },
+    {
+      "movie_id": 527,
+      "title": "Schindler's List (1993)",
+      "rating_count": 2304,
+      "avg_rating": 4.51
+    },
+    {
+      "movie_id": 1148,
+      "title": "Wrong Trousers, The (1993)",
+      "rating_count": 882,
+      "avg_rating": 4.51
+    },
+    {
+      "movie_id": 922,
+      "title": "Sunset Blvd. (a.k.a. Sunset Boulevard) (1950)",
+      "rating_count": 470,
+      "avg_rating": 4.49
+    },
+    {
+      "movie_id": 1198,
+      "title": "Raiders of the Lost Ark (1981)",
+      "rating_count": 2514,
+      "avg_rating": 4.48
+    },
+    {
+      "movie_id": 904,
+      "title": "Rear Window (1954)",
+      "rating_count": 1050,
+      "avg_rating": 4.48
+    }
+  ],
+  "age_groups": [
+    {
+      "age_group": "Under 18",
+      "rating_count": 27211,
+      "avg_rating": 3.55,
+      "active_users": 222
+    },
+    {
+      "age_group": "18-24",
+      "rating_count": 183536,
+      "avg_rating": 3.51,
+      "active_users": 1103
+    },
+    {
+      "age_group": "25-34",
+      "rating_count": 395556,
+      "avg_rating": 3.55,
+      "active_users": 2096
+    },
+    {
+      "age_group": "35-44",
+      "rating_count": 199003,
+      "avg_rating": 3.62,
+      "active_users": 1193
+    },
+    {
+      "age_group": "45-49",
+      "rating_count": 83633,
+      "avg_rating": 3.64,
+      "active_users": 550
+    },
+    {
+      "age_group": "50-55",
+      "rating_count": 72490,
+      "avg_rating": 3.71,
+      "active_users": 496
+    },
+    {
+      "age_group": "56+",
+      "rating_count": 38780,
+      "avg_rating": 3.77,
+      "active_users": 380
+    }
+  ]
+}

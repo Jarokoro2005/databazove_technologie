@@ -1,0 +1,44 @@
+version: 2
+models:
+- name: rpt_sales_by_month
+  description: Mesačná hodnota položiek podľa katalógových cien, počet rôznych objednávok a priemerná
+    hodnota objednávky. Priemer sa počíta zo súčtu / počtu objednávok, nie ako priemer položiek.
+  columns:
+  - name: order_month
+    description: Prvý deň kalendárneho mesiaca objednávky.
+  - name: total_sales
+    description: Súčet hodnôt položiek podľa katalógových cien. Zdroj neuvádza menu ani historické ceny.
+  - name: order_count
+    description: Počet rôznych objednávok; nejde o počet položiek.
+  - name: quantity_sold
+    description: Súčet predaných kusov.
+  - name: avg_order_value
+    description: Súčet hodnôt položiek / počet rôznych objednávok.
+- name: rpt_sales_by_category
+  description: Hodnota položiek podľa kategórie. Číta reťazec fact_sales → dim_product → sdim_category.
+    Jedna objednávka môže obsahovať viac kategórií.
+  columns:
+  - name: category_key
+    description: Category key.
+  - name: category_name
+    description: Category name.
+  - name: total_sales
+    description: Súčet hodnôt položiek podľa katalógových cien. Zdroj neuvádza menu ani historické ceny.
+  - name: quantity_sold
+    description: Súčet predaných kusov.
+  - name: order_count
+    description: Počet rôznych objednávok; nejde o počet položiek.
+- name: rpt_sales_by_country
+  description: Hodnota položiek podľa krajiny zákazníka. Číta reťazec fact_sales → dim_customer → sdim_country;
+    nejde o krajinu dodávateľa.
+  columns:
+  - name: country_key
+    description: Country key.
+  - name: country
+    description: Country.
+  - name: total_sales
+    description: Súčet hodnôt položiek podľa katalógových cien. Zdroj neuvádza menu ani historické ceny.
+  - name: order_count
+    description: Počet rôznych objednávok; nejde o počet položiek.
+  - name: active_customers
+    description: Počet rôznych zákazníkov s objednávkou v danej skupine.

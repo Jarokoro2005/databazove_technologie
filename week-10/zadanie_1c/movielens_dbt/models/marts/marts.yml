@@ -1,0 +1,139 @@
+version: 2
+models:
+- name: dim_user
+  description: Dimenzia používateľov doplnená o názvy vekových skupín a povolaní.
+    Pri chýbajúcom zázname číselníka sa použije unknown.
+  columns:
+  - name: user_id
+    description: Jedinečný kľúč používateľa.
+    data_tests:
+    - unique
+    - not_null
+  - name: gender
+    description: Pohlavie M alebo F.
+  - name: zip_code
+    description: Poštové smerovacie číslo.
+  - name: age_group
+    description: Názov vekovej skupiny.
+  - name: occupation
+    description: Názov povolania.
+- name: dim_movie
+  description: Dimenzia filmov; všetky žánre jedného filmu sú spojené do jedného textového
+    zoznamu.
+  columns:
+  - name: movie_id
+    description: Jedinečný kľúč filmu.
+    data_tests:
+    - unique
+    - not_null
+  - name: title
+    description: Názov filmu.
+  - name: release_year
+    description: Rok vydania.
+  - name: genre_name
+    description: Abecedne zoradené žánre oddelené čiarkou, prípadne unknown.
+- name: dim_date
+  description: 'Dátumová dimenzia: jeden riadok pre každý dátum, v ktorom vzniklo
+    hodnotenie.'
+  columns:
+  - name: date_id
+    description: Celočíselný kľúč vo formáte YYYYMMDD.
+    data_tests:
+    - unique
+    - not_null
+  - name: rated_at
+    description: Dátum hodnotenia bez času.
+  - name: day
+    description: Deň v mesiaci.
+  - name: month
+    description: Mesiac 1 až 12.
+  - name: year
+    description: Kalendárny rok.
+  - name: date_of_week
+    description: 'ISO deň týždňa: pondelok 1 až nedeľa 7.'
+  - name: day_name
+    description: Názov dňa podľa nastavenia PostgreSQL.
+  - name: week
+    description: ISO číslo týždňa.
+  - name: month_name
+    description: Názov mesiaca podľa nastavenia PostgreSQL.
+  - name: quartar
+    description: Štvrťrok 1 až 4; názov stĺpca je zachovaný z pôvodného skriptu.
+- name: dim_time
+  description: 'Časová dimenzia: jeden riadok pre každý čas hodnotenia s presnosťou
+    na sekundy.'
+  columns:
+  - name: time_id
+    description: Celočíselný kľúč HHMMSS; polnoc má kľúč 0.
+    data_tests:
+    - unique
+    - not_null
+  - name: rated_time
+    description: Čas dňa s presnosťou na sekundy.
+  - name: hour
+    description: Hodina 0 až 23.
+  - name: minute
+    description: Minúta 0 až 59.
+  - name: second
+    description: Sekunda 0 až 59.
+  - name: time_of_day
+    description: 'Časť dňa: night, morning, afternoon alebo evening.'
+- name: fact_rating
+  description: Faktová tabuľka s granularitou jedného hodnotenia filmu používateľom.
+    Má štyri indexy pre väzby na dimenzie.
+  columns:
+  - name: rating_id
+    description: Jedinečný kľúč pôvodného hodnotenia.
+    data_tests:
+    - unique
+    - not_null
+  - name: user_id
+    description: Kľúč dimenzie používateľov.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_user')
+          field: user_id
+  - name: movie_id
+    description: Kľúč dimenzie filmov.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_movie')
+          field: movie_id
+  - name: date_id
+    description: Kľúč dimenzie dátumov YYYYMMDD.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_id
+  - name: time_id
+    description: Kľúč dimenzie časov HHMMSS.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_time')
+          field: time_id
+  - name: rating
+    description: Hodnotenie 1 až 5.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          quote: false
+  - name: rating_count
+    description: Celkový počet hodnotení daného filmu v aktuálnom importe; hodnota
+      sa opakuje pri každom hodnotení filmu.
+  - name: rating_percentage
+    description: 'Prepočet hodnotenia na percentá: rating / 5 * 100.'

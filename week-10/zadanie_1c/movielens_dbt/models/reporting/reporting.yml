@@ -1,0 +1,42 @@
+version: 2
+models:
+- name: rpt_ratings_by_month
+  description: Mesačný počet hodnotení, priemerné hodnotenie a počet aktívnych používateľov.
+    Výstup obsahuje mesiace, v ktorých vzniklo hodnotenie.
+  columns:
+  - name: rating_month
+    description: Začiatok mesiaca hodnotenia.
+  - name: rating_count
+    description: Počet jednotlivých hodnotení v mesiaci.
+  - name: avg_rating
+    description: Priemerné hodnotenie zaokrúhlené na dve desatinné miesta.
+  - name: active_users
+    description: Počet rôznych používateľov, ktorí v mesiaci hodnotili.
+- name: rpt_movie_ratings
+  description: Počet a priemer hodnotení jednotlivých filmov. Pre top 10 sa až v analytickom
+    dotaze filtruje aspoň 100 hodnotení.
+  columns:
+  - name: movie_id
+    description: Identifikátor filmu.
+  - name: title
+    description: Názov filmu.
+  - name: release_year
+    description: Rok vydania filmu.
+  - name: genre_name
+    description: Zoznam žánrov filmu.
+  - name: rating_count
+    description: Počet hodnotení filmu.
+  - name: avg_rating
+    description: Priemerné hodnotenie filmu zaokrúhlené na dve desatinné miesta.
+- name: rpt_ratings_by_age_group
+  description: Porovnanie hodnotení používateľov podľa vekových skupín. Priemer je
+    počítaný z jednotlivých hodnotení, nie z priemerov používateľov.
+  columns:
+  - name: age_group
+    description: Názov vekovej skupiny.
+  - name: rating_count
+    description: Počet hodnotení od používateľov skupiny.
+  - name: avg_rating
+    description: Priemer hodnotení danej skupiny zaokrúhlený na dve desatinné miesta.
+  - name: active_users
+    description: Počet rôznych hodnotiacich používateľov v skupine.

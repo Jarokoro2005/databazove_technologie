@@ -1,0 +1,389 @@
+version: 2
+models:
+- name: sdim_address
+  description: Poddimenzia adries zákazníkov. Stabilný MD5 kľúč zahŕňa adresu, mesto, PSČ a krajinu.
+  columns:
+  - name: address_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: address
+    description: Address.
+- name: sdim_city
+  description: Poddimenzia miest zákazníkov. MD5 kľúč zahŕňa mesto, PSČ a krajinu, aby sa nerozlišné lokality
+    nezlúčili.
+  columns:
+  - name: city_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: city
+    description: City.
+  - name: postal_code
+    description: Postal code.
+- name: sdim_country
+  description: Poddimenzia krajín zákazníkov; MD5 kľúč je odvodený z očisteného názvu krajiny.
+  columns:
+  - name: country_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: country
+    description: Country.
+- name: sdim_category
+  description: Samostatná kategória produktu podľa snehovej vločky zo seminára 7.
+  columns:
+  - name: category_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: category_id
+    description: Category id.
+  - name: category_name
+    description: Category name.
+  - name: category_description
+    description: Category description.
+- name: sdim_supplier
+  description: Samostatná poddimenzia dodávateľov podľa Northwind_verzia2.mwb.
+  columns:
+  - name: supplier_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: supplier_id
+    description: Supplier id.
+  - name: supplier_name
+    description: Supplier name.
+  - name: contact_name
+    description: Contact name.
+  - name: address
+    description: Address.
+  - name: city
+    description: City.
+  - name: postal_code
+    description: Postal code.
+  - name: country
+    description: Country.
+  - name: phone
+    description: Phone.
+- name: sdim_day
+  description: Deň v mesiaci a ISO deň týždňa. Kľúč = deň v mesiaci × 10 + ISO deň týždňa.
+  columns:
+  - name: day_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: day
+    description: Day.
+  - name: day_of_week
+    description: 'ISO deň týždňa: pondelok 1 až nedeľa 7.'
+  - name: is_weekend
+    description: Is weekend.
+- name: sdim_month
+  description: Číslo a názov mesiaca. Obsahuje mesiace prítomné v zdrojových objednávkach.
+  columns:
+  - name: month_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: month
+    description: Month.
+  - name: month_name
+    description: Month name.
+- name: sdim_quarter
+  description: Číslo a označenie štvrťroka. Zodpovedá sdim_quartal z pôvodného modelu.
+  columns:
+  - name: quarter_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: quarter
+    description: Quarter.
+  - name: quarter_label
+    description: Quarter label.
+- name: sdim_hour
+  description: Hodina v 24-hodinovom a 12-hodinovom formáte; iba pozorované hodiny.
+  columns:
+  - name: hour_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: hour
+    description: Hour.
+  - name: hour_12
+    description: Hour 12.
+- name: sdim_part_of_day
+  description: 'Pozorovaná časť dňa: night, morning, afternoon alebo evening.'
+  columns:
+  - name: part_of_day_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: part_of_day
+    description: Part of day.
+- name: dim_customer
+  description: Zákazník s odkazmi na samostatnú adresu, mesto a krajinu; snehová vločka.
+  columns:
+  - name: customer_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: address_key
+    description: Odkaz na sdim_address.address_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sdim_address')
+          field: address_key
+  - name: city_key
+    description: Odkaz na sdim_city.city_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sdim_city')
+          field: city_key
+  - name: country_key
+    description: Odkaz na sdim_country.country_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sdim_country')
+          field: country_key
+  - name: customer_id
+    description: Customer id.
+  - name: customer_name
+    description: Customer name.
+  - name: contact_name
+    description: Contact name.
+- name: dim_employee
+  description: Zamestnanec spracúvajúci objednávku; kľúč je prevzatý zo zdrojového employee_id.
+  columns:
+  - name: employee_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: employee_id
+    description: Employee id.
+  - name: first_name
+    description: First name.
+  - name: last_name
+    description: Last name.
+  - name: full_name
+    description: Full name.
+  - name: birth_date
+    description: Birth date.
+  - name: photo
+    description: Photo.
+  - name: notes
+    description: Notes.
+- name: dim_product
+  description: Produkt s odkazmi na samostatnú kategóriu a dodávateľa; názvy kategórie a dodávateľa sa
+    sem nekopírujú.
+  columns:
+  - name: product_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: category_key
+    description: Odkaz na sdim_category.category_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sdim_category')
+          field: category_key
+  - name: supplier_key
+    description: Odkaz na sdim_supplier.supplier_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sdim_supplier')
+          field: supplier_key
+  - name: product_id
+    description: Product id.
+  - name: product_name
+    description: Product name.
+  - name: unit
+    description: Unit.
+  - name: unit_price
+    description: Katalógová jednotková cena produktu zo zdrojového CSV.
+- name: dim_shipper
+  description: Prepravca objednávky. Názov z 9. týždňa zodpovedá dim_shippers v modeli seminára 7.
+  columns:
+  - name: shipper_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: shipper_id
+    description: Shipper id.
+  - name: shipper_name
+    description: Shipper name.
+  - name: phone
+    description: Phone.
+- name: dim_date
+  description: Jeden dátum objednávky s väzbami na deň, mesiac a štvrťrok. Kľúč YYYYMMDD.
+  columns:
+  - name: date_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: day_key
+    description: Odkaz na sdim_day.day_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sdim_day')
+          field: day_key
+  - name: month_key
+    description: Odkaz na sdim_month.month_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sdim_month')
+          field: month_key
+  - name: quarter_key
+    description: Odkaz na sdim_quarter.quarter_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sdim_quarter')
+          field: quarter_key
+  - name: full_date
+    description: Full date.
+    data_tests:
+    - unique
+    - not_null
+  - name: year
+    description: Year.
+  - name: week
+    description: ISO číslo týždňa; plný dátum zachováva aj rok.
+- name: dim_time
+  description: Jeden pozorovaný čas s väzbami na hodinu a časť dňa. Zdrojové CSV obsahujú iba polnoc.
+  columns:
+  - name: time_key
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: hour_key
+    description: Odkaz na sdim_hour.hour_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sdim_hour')
+          field: hour_key
+  - name: part_of_day_key
+    description: Odkaz na sdim_part_of_day.part_of_day_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sdim_part_of_day')
+          field: part_of_day_key
+  - name: full_time
+    description: Full time.
+    data_tests:
+    - unique
+    - not_null
+  - name: minute
+    description: Minute.
+  - name: second
+    description: Second.
+  - name: am_pm
+    description: Am pm.
+- name: fact_sales
+  description: Jeden riadok = jedna položka objednávky. sales_key = order_detail_id. total_amount = quantity
+    × katalógová cena produktu; zľavy ani historické ceny CSV neobsahujú.
+  columns:
+  - name: sales_key
+    description: Jedinečný identifikátor položky; prevzatý z order_detail_id.
+    data_tests:
+    - unique
+    - not_null
+  - name: date_key
+    description: Odkaz na dim_date.date_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: time_key
+    description: Odkaz na dim_time.time_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_time')
+          field: time_key
+  - name: customer_key
+    description: Odkaz na dim_customer.customer_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_customer')
+          field: customer_key
+  - name: employee_key
+    description: Odkaz na dim_employee.employee_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_employee')
+          field: employee_key
+  - name: product_key
+    description: Odkaz na dim_product.product_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_product')
+          field: product_key
+  - name: shipper_key
+    description: Odkaz na dim_shipper.shipper_key.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_shipper')
+          field: shipper_key
+  - name: order_id
+    description: Identifikátor hlavičky objednávky. Vo faktovej tabuľke sa opakuje pri jej položkách.
+  - name: order_detail_id
+    description: Order detail id.
+  - name: quantity
+    description: Počet kusov v položke objednávky.
+    data_tests:
+    - not_null
+  - name: unit_price
+    description: Katalógová jednotková cena produktu zo zdrojového CSV.
+    data_tests:
+    - not_null
+  - name: total_amount
+    description: Hodnota položky = množstvo × cena z products.csv.
+    data_tests:
+    - not_null

@@ -1,0 +1,194 @@
+version: 2
+models:
+- name: stg_categories
+  description: Očistené a pretypované zdrojové údaje stg_categories.
+  columns:
+  - name: category_id
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: category_name
+    description: Category name.
+  - name: category_description
+    description: Category description.
+- name: stg_customers
+  description: Očistení zákazníci. Chýbajúce PSČ sa nahrádza hodnotou Neznáme.
+  columns:
+  - name: customer_id
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: customer_name
+    description: Customer name.
+  - name: contact_name
+    description: Contact name.
+  - name: address
+    description: Address.
+  - name: city
+    description: City.
+  - name: postal_code
+    description: Postal code.
+  - name: country
+    description: Country.
+- name: stg_employees
+  description: Očistené a pretypované zdrojové údaje stg_employees.
+  columns:
+  - name: employee_id
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: first_name
+    description: First name.
+  - name: last_name
+    description: Last name.
+  - name: full_name
+    description: Full name.
+  - name: birth_date
+    description: Birth date.
+  - name: photo
+    description: Photo.
+  - name: notes
+    description: Notes.
+- name: stg_shippers
+  description: Očistené a pretypované zdrojové údaje stg_shippers.
+  columns:
+  - name: shipper_id
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: shipper_name
+    description: Shipper name.
+  - name: phone
+    description: Phone.
+- name: stg_suppliers
+  description: Očistení dodávatelia; prázdne PSČ sa nahrádza hodnotou Neznáme.
+  columns:
+  - name: supplier_id
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: supplier_name
+    description: Supplier name.
+  - name: contact_name
+    description: Contact name.
+  - name: address
+    description: Address.
+  - name: city
+    description: City.
+  - name: postal_code
+    description: Postal code.
+  - name: country
+    description: Country.
+  - name: phone
+    description: Phone.
+- name: stg_products
+  description: Očistené a pretypované zdrojové údaje stg_products.
+  columns:
+  - name: product_id
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: category_id
+    description: Odkaz na stg_categories.category_id.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_categories')
+          field: category_id
+  - name: supplier_id
+    description: Odkaz na stg_suppliers.supplier_id.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_suppliers')
+          field: supplier_id
+  - name: product_name
+    description: Product name.
+  - name: unit
+    description: Unit.
+  - name: unit_price
+    description: Katalógová jednotková cena produktu zo zdrojového CSV.
+- name: stg_orders
+  description: Pretypované objednávky. Zachováva sa pôvodný timestamp aj samostatný dátum.
+  columns:
+  - name: order_id
+    description: Identifikátor hlavičky objednávky. Vo faktovej tabuľke sa opakuje pri jej položkách.
+    data_tests:
+    - unique
+    - not_null
+  - name: customer_id
+    description: Odkaz na stg_customers.customer_id.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_customers')
+          field: customer_id
+  - name: employee_id
+    description: Odkaz na stg_employees.employee_id.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_employees')
+          field: employee_id
+  - name: shipper_id
+    description: Odkaz na stg_shippers.shipper_id.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_shippers')
+          field: shipper_id
+  - name: order_timestamp
+    description: Dátum a čas objednávky z CSV, bez časového pásma.
+    data_tests:
+    - not_null
+  - name: order_date
+    description: Order date.
+    data_tests:
+    - not_null
+- name: stg_order_details
+  description: Položky objednávok doplnené o katalógovú cenu zo stg_products a hodnotu množstvo × cena.
+  columns:
+  - name: order_detail_id
+    description: Jedinečný kľúč záznamu.
+    data_tests:
+    - unique
+    - not_null
+  - name: order_id
+    description: Odkaz na stg_orders.order_id.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: product_id
+    description: Odkaz na stg_products.product_id.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_products')
+          field: product_id
+  - name: quantity
+    description: Počet kusov v položke objednávky.
+    data_tests:
+    - not_null
+  - name: unit_price
+    description: Katalógová jednotková cena produktu zo zdrojového CSV.
+    data_tests:
+    - not_null
+  - name: total_amount
+    description: Hodnota položky = množstvo × cena z products.csv.
+    data_tests:
+    - not_null

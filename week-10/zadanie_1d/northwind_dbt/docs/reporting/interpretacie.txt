@@ -1,0 +1,10 @@
+1. Mesačný vývoj – čiarový graf
+Najvyššiu hodnotu objednaných položiek má mesiac 1997-01: 83 400,47. Dataset pokrýva obdobie od 1996-07-04 do 1997-02-12, preto prvý a posledný mesiac nemožno porovnávať ako celé mesiace.
+
+2. Kategórie produktov – stĺpcový graf
+Najvyššiu hodnotu položiek dosiahla kategória Beverages: 99 464,50, čo predstavuje 25,7 % celku. Graf porovnáva hodnotu predaja podľa dodaných cien, nie zisk kategórií.
+
+3. Krajiny zákazníkov – stĺpcový graf
+Najvyššia hodnota objednávok pochádza od zákazníkov z krajiny USA (69 611,75), nasleduje Austria (51 671,96). Graf zobrazuje top 10 krajín zákazníkov, nie krajiny dodávateľov.
+
+Poznámka k metrikám: hodnota = množstvo × katalógová cena z products.csv; zdroj neobsahuje zľavy, historické ceny ani určenú menu.

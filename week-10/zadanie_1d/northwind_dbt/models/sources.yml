@@ -1,0 +1,146 @@
+version: 2
+sources:
+- name: bronze
+  schema: bronze
+  description: Surové CSV načítané cez psql COPY. Pôvodné stĺpce sú textové; typovanie patrí do staging.
+  tables:
+  - name: categories
+    description: Zdrojový číselník kategórií produktov.
+    columns:
+    - name: categoryid
+      description: Pôvodná textová hodnota z CSV.
+    - name: categoryname
+      description: Pôvodná textová hodnota z CSV.
+    - name: description
+      description: Pôvodná textová hodnota z CSV.
+    - name: _source_file
+      description: Názov zdrojového CSV.
+    - name: _loaded_at
+      description: Čas načítania do bronze vrstvy.
+  - name: customers
+    description: Zdrojoví zákazníci a ich adresné údaje.
+    columns:
+    - name: customerid
+      description: Pôvodná textová hodnota z CSV.
+    - name: customername
+      description: Pôvodná textová hodnota z CSV.
+    - name: contactname
+      description: Pôvodná textová hodnota z CSV.
+    - name: address
+      description: Pôvodná textová hodnota z CSV.
+    - name: city
+      description: Pôvodná textová hodnota z CSV.
+    - name: postalcode
+      description: Pôvodná textová hodnota z CSV.
+    - name: country
+      description: Pôvodná textová hodnota z CSV.
+    - name: _source_file
+      description: Názov zdrojového CSV.
+    - name: _loaded_at
+      description: Čas načítania do bronze vrstvy.
+  - name: employees
+    description: Zdrojoví zamestnanci.
+    columns:
+    - name: employeeid
+      description: Pôvodná textová hodnota z CSV.
+    - name: lastname
+      description: Pôvodná textová hodnota z CSV.
+    - name: firstname
+      description: Pôvodná textová hodnota z CSV.
+    - name: birthdate
+      description: Pôvodná textová hodnota z CSV.
+    - name: photo
+      description: Pôvodná textová hodnota z CSV.
+    - name: notes
+      description: Pôvodná textová hodnota z CSV.
+    - name: _source_file
+      description: Názov zdrojového CSV.
+    - name: _loaded_at
+      description: Čas načítania do bronze vrstvy.
+  - name: shippers
+    description: Zdrojoví prepravcovia.
+    columns:
+    - name: shipperid
+      description: Pôvodná textová hodnota z CSV.
+    - name: shippername
+      description: Pôvodná textová hodnota z CSV.
+    - name: phone
+      description: Pôvodná textová hodnota z CSV.
+    - name: _source_file
+      description: Názov zdrojového CSV.
+    - name: _loaded_at
+      description: Čas načítania do bronze vrstvy.
+  - name: suppliers
+    description: Zdrojoví dodávatelia produktov.
+    columns:
+    - name: supplierid
+      description: Pôvodná textová hodnota z CSV.
+    - name: suppliername
+      description: Pôvodná textová hodnota z CSV.
+    - name: contactname
+      description: Pôvodná textová hodnota z CSV.
+    - name: address
+      description: Pôvodná textová hodnota z CSV.
+    - name: city
+      description: Pôvodná textová hodnota z CSV.
+    - name: postalcode
+      description: Pôvodná textová hodnota z CSV.
+    - name: country
+      description: Pôvodná textová hodnota z CSV.
+    - name: phone
+      description: Pôvodná textová hodnota z CSV.
+    - name: _source_file
+      description: Názov zdrojového CSV.
+    - name: _loaded_at
+      description: Čas načítania do bronze vrstvy.
+  - name: products
+    description: Produkty s katalógovou cenou; nejde o historické ceny v deň objednávky.
+    columns:
+    - name: productid
+      description: Pôvodná textová hodnota z CSV.
+    - name: productname
+      description: Pôvodná textová hodnota z CSV.
+    - name: supplierid
+      description: Pôvodná textová hodnota z CSV.
+    - name: categoryid
+      description: Pôvodná textová hodnota z CSV.
+    - name: unit
+      description: Pôvodná textová hodnota z CSV.
+    - name: price
+      description: Pôvodná textová hodnota z CSV.
+    - name: _source_file
+      description: Názov zdrojového CSV.
+    - name: _loaded_at
+      description: Čas načítania do bronze vrstvy.
+  - name: orders
+    description: Hlavičky objednávok; dátum v dodaných CSV má vždy čas 00:00:00.
+    columns:
+    - name: orderid
+      description: Pôvodná textová hodnota z CSV.
+    - name: customerid
+      description: Pôvodná textová hodnota z CSV.
+    - name: employeeid
+      description: Pôvodná textová hodnota z CSV.
+    - name: orderdate
+      description: Pôvodná textová hodnota z CSV.
+    - name: shipperid
+      description: Pôvodná textová hodnota z CSV.
+    - name: _source_file
+      description: Názov zdrojového CSV.
+    - name: _loaded_at
+      description: Čas načítania do bronze vrstvy.
+  - name: orderdetails
+    description: 'Položky objednávok: identifikátor položky, objednávka, produkt a množstvo.'
+    columns:
+    - name: orderdetailid
+      description: Pôvodná textová hodnota z CSV.
+    - name: orderid
+      description: Pôvodná textová hodnota z CSV.
+    - name: productid
+      description: Pôvodná textová hodnota z CSV.
+    - name: quantity
+      description: Pôvodná textová hodnota z CSV.
+    - name: _source_file
+      description: Názov zdrojového CSV.
+    - name: _loaded_at
+      description: Čas načítania do bronze vrstvy.
