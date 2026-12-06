@@ -1,0 +1,8 @@
+1. Mesačný počet hodnotení – čiarový graf
+Najviac hodnotení bolo zaznamenaných v novembri 2000, spolu 290 267. V nasledujúcich mesiacoch sa počet hodnotení drží výrazne pod touto špičkou.
+
+2. Najlepšie hodnotené filmy – stĺpcový graf
+Spomedzi filmov s aspoň 100 hodnoteniami dosiahol najvyšší priemer film Seven Samurai (1954): 4,56 bodu zo 628 hodnotení. Tesne za ním je The Shawshank Redemption (1994) s priemerom 4,55 bodu.
+
+3. Hodnotenia podľa vekových skupín – stĺpcový graf
+Najnižší priemer má veková skupina 18-24 (3,51), najvyšší skupina 56+ (3,77). Od skupiny 18–24 vyššie sa priemerné hodnotenie s vyššími vekovými skupinami postupne zvyšuje.

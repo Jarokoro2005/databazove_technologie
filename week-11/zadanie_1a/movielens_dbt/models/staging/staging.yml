@@ -1,0 +1,141 @@
+version: 2
+models:
+- name: stg_users
+  description: Očistení a pretypovaní používatelia z bronze.users.
+  columns:
+  - name: user_id
+    description: Jedinečný identifikátor používateľa.
+    data_tests:
+    - unique
+    - not_null
+  - name: age
+    description: Identifikátor vekovej skupiny, nie presný vek používateľa.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_age_group')
+          field: age_group_id
+  - name: gender
+    description: 'Pohlavie prevedené na veľké písmená: M alebo F.'
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - M
+          - F
+  - name: occupation_id
+    description: Identifikátor povolania.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_occupations')
+          field: occupation_id
+  - name: zip_code
+    description: Poštové smerovacie číslo ponechané ako text.
+- name: stg_movies
+  description: Očistené filmy s číselným identifikátorom a rokom vydania.
+  columns:
+  - name: movie_id
+    description: Jedinečný identifikátor filmu.
+    data_tests:
+    - unique
+    - not_null
+  - name: title
+    description: Názov filmu bez okrajových medzier.
+    data_tests:
+    - not_null
+  - name: release_year
+    description: Rok vydania filmu.
+- name: stg_ratings
+  description: Jednotlivé hodnotenia s číselnou známkou a časovou pečiatkou.
+  columns:
+  - name: rating_id
+    description: Jedinečný identifikátor hodnotenia.
+    data_tests:
+    - unique
+    - not_null
+  - name: user_id
+    description: Identifikátor hodnotiaceho používateľa.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_users')
+          field: user_id
+  - name: movie_id
+    description: Identifikátor hodnoteného filmu.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_movies')
+          field: movie_id
+  - name: rating
+    description: Hodnotenie filmu na stupnici 1 až 5.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [1, 2, 3, 4, 5]
+          quote: false
+  - name: rated_at
+    description: Dátum a čas hodnotenia bez časového pásma.
+    data_tests:
+    - not_null
+- name: stg_occupations
+  description: Pretypovaný číselník povolaní.
+  columns:
+  - name: occupation_id
+    description: Jedinečný identifikátor povolania.
+    data_tests:
+    - unique
+    - not_null
+  - name: occupation_name
+    description: Názov povolania.
+- name: stg_age_group
+  description: Pretypovaný číselník vekových skupín.
+  columns:
+  - name: age_group_id
+    description: Kód vekovej skupiny použitý v stg_users.age.
+    data_tests:
+    - unique
+    - not_null
+  - name: age_group_name
+    description: Textový názov vekovej skupiny.
+- name: stg_genres
+  description: Pretypovaný číselník filmových žánrov.
+  columns:
+  - name: genre_id
+    description: Jedinečný identifikátor žánru.
+    data_tests:
+    - unique
+    - not_null
+  - name: genre_name
+    description: Názov žánru.
+- name: stg_genres_movies
+  description: Pretypované väzby medzi filmami a ich žánrami.
+  columns:
+  - name: genre_movies_id
+    description: Jedinečný identifikátor väzby filmu a žánru.
+    data_tests:
+    - unique
+    - not_null
+  - name: movie_id
+    description: Identifikátor filmu.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_movies')
+          field: movie_id
+  - name: genre_id
+    description: Identifikátor žánru.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_genres')
+          field: genre_id
